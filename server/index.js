@@ -19,6 +19,20 @@ const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY);
 // models/gemini-flash-latest is the most stable reference in your project.
 const MODEL_NAME = "models/gemini-flash-latest";
 
+// ================= ROOT =================
+app.get("/", (req, res) => {
+  res.json({
+    message: "Magic Robot Backend API",
+    status: "running",
+    endpoints: {
+      health: "/health",
+      chat: "POST /chat",
+      analyzeImage: "POST /analyze-image"
+    },
+    version: "1.0.0"
+  });
+});
+
 // ================= HEALTH =================
 app.get("/health", (req, res) => {
   res.json({
