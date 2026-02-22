@@ -1,6 +1,38 @@
 # Deployment Guide
 
-## Backend Deployment (Render)
+## Option 1: Deploy Backend on Vercel (Easiest)
+
+### Step 1: Deploy Backend
+1. Go to [Vercel Dashboard](https://vercel.com/dashboard)
+2. Click "Add New" → "Project"
+3. Import your GitHub repo: `RohanSinghJaglan/suh_proj_zubi`
+4. Configure:
+   - **Project Name**: `magic-robot-backend` (or any name)
+   - **Root Directory**: `server` ⚠️ IMPORTANT
+   - **Framework Preset**: Other
+5. Add Environment Variable:
+   - Key: `GEMINI_API_KEY`
+   - Value: `AIzaSyCW0kir6R6iSYMJT60hHTEFSoh1lQKQ0zI`
+6. Click "Deploy"
+7. Wait for deployment (2-3 minutes)
+8. Copy your backend URL (e.g., `https://magic-robot-backend.vercel.app`)
+
+### Step 2: Update Frontend Environment Variables
+1. Go to your frontend Vercel project: `suh-proj-zubi`
+2. Settings → Environment Variables
+3. Add/Update:
+   - `VITE_BACKEND_URL` = Your backend URL (e.g., `https://magic-robot-backend.vercel.app`)
+   - `VITE_VAPI_PUBLIC_KEY` = `233d78e2-0fe2-4409-81c9-6c37412e0db7`
+   - `VITE_VAPI_ASSISTANT_ID` = `eba025c6-35e7-4707-b484-3e13f7429652`
+4. Go to Deployments → Click "..." on latest → "Redeploy"
+
+### Step 3: Test
+- Backend: `https://your-backend-url.vercel.app/health`
+- Frontend: `https://suh-proj-zubi.vercel.app`
+
+---
+
+## Option 2: Deploy Backend on Render (Free Tier)
 
 1. Go to [Render Dashboard](https://dashboard.render.com/)
 2. Click "New +" → "Web Service"
