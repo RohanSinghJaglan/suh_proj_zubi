@@ -117,7 +117,7 @@ const ChildInterface = () => {
                 setTranscript([{ role: 'assistant', text: "Roby is looking at your photo... 🤖🔍", id: 'analyzing-msg' }]);
 
                 try {
-                    const response = await fetch('http://localhost:3001/analyze-image', {
+                    const response = await fetch(`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001'}/analyze-image`, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ image: base64 })
@@ -166,7 +166,7 @@ const ChildInterface = () => {
         // Get Gemini response
         setIsThinking(true);
         try {
-            const response = await fetch('http://localhost:3001/chat', {
+            const response = await fetch(`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:3001'}/chat`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
