@@ -1,16 +1,35 @@
-# React + Vite
+## Edit Readme for using gemini api in the code and its available models.
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Overview
 
-Currently, two official plugins are available:
+The Gemini API is a powerful tool for building AI-powered applications. In this guide, we will walk you through how to use the Gemini API in your code and explore its available models.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### Prerequisites
 
-## React Compiler
+*   Make sure you have the necessary dependencies installed, including the Gemini API library.
+*   Familiarize yourself with the Gemini API documentation and its usage guidelines.
 
-The React Compiler is currently not compatible with SWC. See [this issue](https://github.com/vitejs/vite-plugin-react/issues/428) for tracking the progress.
+### Using the Gemini API
 
-## Expanding the ESLint configuration
+To use the Gemini API in your code, follow these steps:
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+1.  Import the Gemini API library: `import { GeminiAPI } from 'gemini-api';`
+2.  Initialize the Gemini API client: `const geminiClient = new GeminiAPI('YOUR_API_KEY');`
+3.  Choose a model: The Gemini API offers various models, including `gemini-pro` and `gemini-ultra`. For example: `const model = 'gemini-pro';`
+4.  Make API requests: Use the `geminiClient` to make requests to the Gemini API. For example: `const response = await geminiClient.chat(model, 'Hello, how are you?');`
+
+### Available Models
+
+The Gemini API offers a range of models to suit your needs. Here are some of the available models:
+
+*   `gemini-pro`: A general-purpose model suitable for most applications.
+*   `gemini-ultra`: A more advanced model for complex tasks and applications.
+
+### Example Code
+
+Here's an example of how to use the Gemini API in your code:
+
+```javascript
+import { GeminiAPI } from 'gemini-api';
+
+const geminiClient = new GeminiAPI('YOUR_API_KEY');
